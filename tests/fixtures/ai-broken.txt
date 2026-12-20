@@ -1,0 +1,11 @@
+```json
+{
+  "schema": "kakeibo-receipt/v1",
+  "receipts": [
+    {
+      "kind": "receipt",
+      "store": "架空マート",
+      "date": "2025-03-04",
+      "items": [
+        { "name": "牛乳", "amount": 238, "category": "食費/食料品" },
+        { "name": "卵", "amount": 

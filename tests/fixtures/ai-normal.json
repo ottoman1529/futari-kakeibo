@@ -1,0 +1,18 @@
+{
+  "schema": "kakeibo-receipt/v1",
+  "receipts": [
+    {
+      "kind": "receipt",
+      "store": "架空マート 駅前店",
+      "date": "2025-03-04",
+      "period": null,
+      "total": 1036,
+      "items": [
+        { "name": "牛乳", "amount": 238, "quantity": 1, "category": "食費/食料品" },
+        { "name": "食パン", "amount": 178, "quantity": 1, "category": "食費/食料品" },
+        { "name": "トイレットペーパー", "amount": 498, "quantity": 1, "category": "日用品/日用品" },
+        { "name": "弁当", "amount": 122, "quantity": 1, "category": "食費/食費" }
+      ]
+    }
+  ]
+}

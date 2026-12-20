@@ -1,0 +1,7 @@
+写真を読み取りました。以下が結果です。{ 念のため } 確認してください。
+
+```json
+{"schema":"kakeibo-receipt/v1","receipts":[{"kind":"receipt","store":"架空ドラッグ","date":"2025/3/6","period":null,"total":980,"items":[{"name":"かぜ薬","amount":980,"quantity":1,"category":"健康・医療/薬代"}]}]}
+```
+
+ほかにもレシートがあれば送ってください。

@@ -1,0 +1,30 @@
+はい、2枚の写真を読み取りました。
+```json
+{
+  "schema": "kakeibo-receipt/v1",
+  "receipts": [
+    {
+      "kind": "bill",
+      "store": "架空電力株式会社",
+      "date": "2025-04-25",
+      "period": { "from": "2025-02-27", "to": "2025-03-27" },
+      "total": 6509,
+      "items": [
+        { "name": "電気料金", "amount": 6509, "category": "水道・光熱費/電気代" }
+      ]
+    },
+    {
+      "store": "架空スーパー",
+      "date": "2025-03-29",
+      "period": null,
+      "total": 450,
+      "items": [
+        { "name": "豆腐", "amount": 98, "quantity": 2, "category": "食費/食料品" },
+        { "name": "クーポン値引き", "amount": -50, "category": "食費/食料品" },
+        { "name": "テレビ", "amount": 1200000, "category": "特別な支出/家具・家電" },
+        { "name": "調整", "amount": -1199598, "category": "その他/雑費" }
+      ]
+    }
+  ]
+}
+```

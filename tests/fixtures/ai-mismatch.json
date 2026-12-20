@@ -1,0 +1,27 @@
+{
+  "schema": "kakeibo-receipt/v1",
+  "receipts": [
+    {
+      "kind": "receipt",
+      "store": "架空ホームセンター",
+      "date": "2025-03-08",
+      "period": null,
+      "total": 3000,
+      "items": [
+        { "name": "洗剤", "amount": 398, "quantity": 2, "category": "日用品/日用品" },
+        { "name": "収納ケース", "amount": 1980, "quantity": 1, "category": "日用品/収納用品" }
+      ]
+    },
+    {
+      "kind": "receipt",
+      "store": null,
+      "date": null,
+      "period": null,
+      "total": null,
+      "items": [
+        { "name": "謎の品", "amount": 100 },
+        { "name": "名前なし金額なし" }
+      ]
+    }
+  ]
+}

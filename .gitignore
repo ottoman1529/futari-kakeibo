@@ -1,0 +1,26 @@
+# 依存パッケージ・ビルド結果
+node_modules/
+dist/
+dev-dist/
+*.tsbuildinfo
+coverage/
+
+# 環境変数（.env.example だけはコミットする。値は書かない）
+.env*
+!.env.example
+supabase/.env*
+!supabase/.env.example
+
+# Supabase CLI のローカル状態
+supabase/.temp/
+supabase/.branches/
+
+# 書き出したデータ（実データをコミットしない）
+backups/
+kakeibo-backup-*.json
+kakeibo-*.csv
+
+# その他
+.DS_Store
+*.log
+.vercel

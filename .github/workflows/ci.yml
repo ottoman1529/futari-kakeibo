@@ -1,0 +1,59 @@
+# プルリクエストと main へのプッシュで、型チェック・テスト・ビルドと、
+# 行レベルセキュリティのテスト（ローカルのSupabaseに対する pgTAP）を流す。
+# 本番のSupabaseやVercelには一切つながない（秘密の値も使わない）。
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: 型チェック・テスト・ビルド
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 適用済みのマイグレーションの確認で、main との分岐点を求めるため
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      # Claude Code の Stop フックと同じ確認（型チェック・単体テスト・ビルド・適用済みのマイグレーション）。
+      # pgTAP は下の database ジョブで流すので、ここでは飛ばす。
+      - name: scripts/check.sh
+        run: bash scripts/check.sh
+        env:
+          CHECK_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'HEAD^1' }}
+          CHECK_SKIP_PGTAP: '1'
+
+  database:
+    name: 行レベルセキュリティのテスト
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: ローカルのSupabaseを起動（マイグレーションを適用）
+        run: npx supabase start
+      - name: pgTAP のテスト
+        run: npx supabase test db
+      - name: 後片付け
+        if: always()
+        run: npx supabase stop --no-backup

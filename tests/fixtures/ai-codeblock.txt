@@ -1,0 +1,18 @@
+```json
+{
+  "schema": "kakeibo-receipt/v1",
+  "receipts": [
+    {
+      "kind": "receipt",
+      "store": "架空カフェ",
+      "date": "2025-03-05",
+      "period": null,
+      "total": "¥１，２００",
+      "items": [
+        { "name": "ブレンドコーヒー", "amount": "５５０円", "quantity": "1", "category": "食費/カフェ" },
+        { "name": "ケーキ {季節限定}", "amount": "¥650", "quantity": 1, "category": "食費" }
+      ]
+    }
+  ]
+}
+```
